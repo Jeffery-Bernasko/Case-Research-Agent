@@ -1,0 +1,36 @@
+Enterprise resource planning (ERP) systems standardize, streamline, and integrate processes across a wide range of business functions. Here’s what to know about these critical IT systems.
+Credit: 															By Panuwatccn / Shutterstock
+Enterprise resource planning (ERP) is a system of integrated software applications that manages day-to-day business processes and operations across finance, human resources, procurement, distribution, supply chain, and other functions. ERP systems are critical applications for most organizations because they integrate all the processes necessary to run their business into a single system that also facilitates resource planning. ERP systems typically operate on an integrated software platform using common data definitions operating on a single database.
+ERPs were originally designed for manufacturing companies but have since expanded to serve nearly every industry, each of which can have its own ERP peculiarities and offerings. For example, government ERP uses contract lifecycle management (CLM) rather than traditional purchasing and follows government accounting rules rather than GAAP.
+ERP systems improve enterprise operations
+in a number of ways. Implementing an ERP system can:
+, thereby increasing organizational agility
+Enhance organizational efficiency
+by reducing the number of systems in use
+and opportunities for data analysis, including the possibility of accelerated reporting in real-time
+across the enterprise by centralizing data and ensuring consistent workflows
+through centralization, access controls, and audit trails
+by automating tasks and reducing manual data entry
+By integrating financial information in a single system, ERP systems unify an organization’s financial reporting. They also integrate order management, making order taking, manufacturing, inventory, accounting, and distribution a much simpler, less error-prone process. Most ERPs also include
+customer relationship management (CRM)
+tools to track customer interactions, thereby providing deeper insights about customer behavior and needs. They can also standardize and automate manufacturing and supporting processes, and unify procurement across an organization’s business units. ERP systems can also provide a standardized HR platform for time reporting, expense tracking, training, and skills matching, and greatly enhance an organization’s ability to file the necessary compliance reporting across finance, HR, and the supply chain.
+ERP systems integrate a range of business processes into a single, centralized database and software platform. They typically comprise a suite of modules targeted to a specific business function, such as finance, manufacturing, HR, or supply chain. Because ERP suites provide a centralized data repository, data entered into any module is automatically updated across all modules that require access to that data. Users access ERP modules through a unified interface, through which they can perform tasks and generate reports. Because they typically are modular in nature, organizations can select the elements that are relevant to their business. Many ERP systems can also be customized further to fine-tune them to an organization’s specific needs.
+Because ERP systems are designed to address the unique needs of a wide range of businesses, the list of modules available for any given ERP system can be comprehensive. Common ERP modules include:
+Customer relationship management
+Compliance and risk management
+The scale, scope, and functionality of ERP systems vary widely, but most ERP systems offer the following characteristics:
+Business processes are integrated end to end across departments and business units. For example, a new order automatically initiates a credit check, queries product availability, and updates the distribution schedule. Once the order is shipped, the invoice is sent.
+Real-time (or near real-time) operations.
+Because the processes in the example above occur within a few seconds of order receipt, problems are identified quickly, giving the seller more time to correct the situation.
+A common database enables data to be defined once for the enterprise with every department using the same definition. Some ERP systems split the physical database to improve performance.
+ERP systems provide a consistent user interface, thereby reducing training costs. When other software is acquired by an ERP vendor, common look and feel is sometimes abandoned in favor of speed to market. As new releases enter the market, most ERP vendors restore the consistent user interface.
+ERP systems are categorized in tiers based on the size and complexity of enterprises served:
+support large global enterprises, handling all internationalization issues, including currency, language, alphabet, postal code, accounting rules, etc. Tier I vendors include Oracle, SAP, Microsoft, and Infor.
+support large, mostly federal, government agencies. Oracle, SAP, and CompuServe PRISM are considered Tier I with Infor and CGI Momentum close behind.
+support large enterprises that may operate in multiple countries but lack global reach.
+can be standalone entities or business units of large global enterprises. Depending on how vendors are categorized there are 25 to 45 vendors in this tier.
+focus on state and local governments with some federal installations. Tyler Technologies and UNIT4 fall in this category.
+support midtier enterprises, handling a handful of languages and currencies but only a single alphabet. Depending on how ERPs are categorized, there are 75 to 100 Tier III ERP solutions.
+are designed for small enterprises and often focus on accounting.
+for their business is among the most challenging decisions IT leaders face. In addition to the above tier criteria, there is a wide range of features and capabilities to consider. With any industry, it is important to pick an ERP vendor with industry experience. Educating a vendor about the nuances of a new industry is very time consuming.
+To help yo
