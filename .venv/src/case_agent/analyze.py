@@ -46,9 +46,15 @@ OUTPUT CONTRACT (MANDATORY)
 - Field types MUST exactly match the schema.
 
 JSON FORMAT EXAMPLE (FOLLOW THIS STRUCTURE):
-"evidence": [
-  {{"source_url": "https://example.com/article", "snippet": "Short factual excerpt from the article."}}
-]
+{{
+  "case_title": "Title Here",
+  "case_input": "Original User Input",
+  "executive_summary": "One paragraph summary.",
+  "sources": ["https://example.com/1", "https://example.com/2"],
+  "evidence": [
+    {{"source_url": "https://example.com/1", "snippet": "Excerpt 1"}}
+  ]
+}}
 
 Your output will be parsed automatically.
 Any deviation from this contract is considered a failure.
@@ -57,7 +63,7 @@ Any deviation from this contract is considered a failure.
 
 
 class CaseAnalyzer:
-    def __init__(self, model: str = "phi3", temperature: float = 0.1, options={"num_predict": 900}):
+    def __init__(self, model: str = "phi3", temperature: float = 0.1, options={"num_predict": 600}):
         self.model_name = model
         self.llm = OllamaLLM(model=model, temperature=temperature)
         self.parser = PydanticOutputParser(pydantic_object=CaseReport)
@@ -71,14 +77,13 @@ class CaseAnalyzer:
              "TASK:\n"
              "- Create a case title\n"
              "- Write an evidence based executive summary grounded in the texts\n"
-             "- Extract 6–10 key facts (each with evidence + confidence)\n"
+             "- Extract 6–8 key facts (each with evidence + confidence)\n"
              "- Build a timeline (date if available; else null) (each with evidence + confidence)\n"
              "- Extract entities: orgs, locations, platforms, tools, tactics\n"
              "- Add limitations (missing dates, conflicting reporting, etc.) as a list of strings\n"
-             "- Ensure sources is a list of URL strings (same as allowed source URLs)\n"
+             "- IMPORTANT: sources is a simple strings list: [\"url1\", \"url2\"]\n"
              "- Executive_summary must be exactly one paragraph string.\n"
-             "- IMPORTANT: evidence must be an array of objects (source_url, snippet), not strings.\n"
-            )
+             )
         ]).partial(format_instructions=self.parser.get_format_instructions())
 
     def analyze(self, case_input: str, urls: list[str], texts: list[str]) -> CaseReport:
@@ -96,8 +101,32 @@ class CaseAnalyzer:
         llm_input = "\n".join(m.content for m in msg)
         raw = self.llm.invoke(llm_input)
 
-        report: CaseReport = safe_parse_with_repair(self.parser, self.llm, raw, case_input_fallback=case_input)
+        # Clean markdown
+        cleaned = raw.strip()
+        if cleaned.startswith("```json"):
+            cleaned = cleaned[7:]
+        elif cleaned.startswith("```"):
+            cleaned = cleaned[3:]
+        if cleaned.endswith("```"):
+            cleaned = cleaned[:-3]
+        cleaned = cleaned.strip()
 
+        try:
+            report: CaseReport = self.parser.parse(cleaned)
+        except Exception:
+            # Fallback: try repair
+            try:
+                report: CaseReport = safe_parse_with_repair(self.parser, self.llm, cleaned, case_input_fallback=case_input)
+            except Exception as e:
+                print(f"DEBUG: Failed to parse report. Raw output:\n{raw}\nError: {e}")
+                # Create empty report
+                report = CaseReport(
+                    case_title="Error Generating Report",
+                    case_input=case_input,
+                    executive_summary="Failed to parse LLM output.",
+                    sources=urls
+                )
+        
         # Enforce truthful bookkeeping
         report.sources = urls
         report.tool_used = ["DuckDuckGoSearchResults", f"OllamaLLM ({self.model_name} via Ollama)"]

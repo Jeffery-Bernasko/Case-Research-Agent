@@ -1,0 +1,90 @@
+Medusa Ransomware Claims 40+ Victims in 2025, Demands Ransoms Up to $15Mn
+In the past week, critical cybersecurity threats have emerged, with significant vulnerabilities being reported across various platforms. Recent cybersecurity incidents include the
+400 victims, including 40 in early 2025
+Microsoft Exchange Server vulnerabilities
+. Additionally, researchers uncovered
+emulator detection, domain generation algorithms (DGA), and community forum-based command-and-control (C2) methods
+Microsoft disclosed five critical vulnerabilities
+Paragon Partition Manager BioNTdrv.sys driver
+Bring Your Own Vulnerable Driver (BYOVD) attacks
+bypass Windows security and deploy ransomware
+a phishing campaign using fake CAPTCHA PDFs
+SEO poisoning and malicious downloads
+Havok post-exploitation framework
+for remote access and lateral movement. These developments underscore the urgent need for organizations to stay vigilant and apply security updates promptly.
+– our weekly feature brings to you a quick snapshot of all the major security vulnerabilities that posed a threat to organizations worldwide. These recurring actionable threat advisories will also provide information and recommendations that will help security teams take appropriate actions to defend against the latest and critical threats.
+Medusa Ransomware Claims 40+ Victims in 2025, Demands Ransoms Up to $15Mn
+Medusa ransomware, has increased its attacks by
+40 new victims in early 2025 alone
+, exfiltrating data before encrypting systems and demanding ransoms between
+to breach networks. Once inside, they use
+like SimpleHelp, AnyDesk, and MeshAgent for persistence. They also employ
+Bring Your Own Vulnerable Driver (BYOVD) techniques
+to bypass security defenses and deploy
+To mitigate these threats, organizations should
+patch public-facing vulnerabilities, restrict unauthorized RMM tools, and implement endpoint protection to detect BYOVD attacks
+. Monitoring for unusual use of
+PDQ Deploy, Rclone, and RoboCopy
+Enforcing MFA, strengthening access controls, conducting regular threat-hunting, and maintaining offline backups
+Banking Trojan Threat Grows: TgToxic Adopts Advanced Anti-Detection Features
+Taiwan, Thailand, and Indonesia
+Italy, Portugal, Hong Kong, Spain, and Peru
+. The malware is distributed via
+, and continuously enhances its
+stealth and persistence capabilities
+community forums for command-and-control (C2) communication
+domain generation algorithm (DGA)
+to evade takedowns. The malware can
+steal credentials, hijack user interfaces, and execute fraudulent transactions
+To protect against TgToxic, individuals should
+avoid installing APKs from untrusted sources, enable Google Play Protect, use MFA, and monitor financial accounts
+implement mobile threat detection (MTD), enforce app restrictions via MDM, monitor for suspicious traffic, track DGA-generated domains, and conduct regular security awareness training
+BYOVD Attacks: Exploits Paragon Partition Manager to Bypass Windows Security
+Paragon Partition Manager BioNTdrv.sys driver
+zero-day BYOVD (Bring Your Own Vulnerable Driver) attacks
+attackers to gain SYSTEM privileges, execute arbitrary code, and cause denial-of-service (DoS) attacks
+without Paragon Partition Manager installed
+enables attackers to load the vulnerable driver independently.
+drop and load the vulnerable driver
+. The kernel-level access allows
+privilege escalation, security bypassing, and system crashes
+update Paragon Partition Manager
+Windows Vulnerable Driver Blocklist
+unauthorized driver installations
+Endpoint Detection & Response (EDR) solutions
+Monitoring security logs, blocking malicious driver hashes, and applying Zero Trust policies
+can further prevent exploitation. Microsoft has patched these flaws, reinforcing security against BYOVD threats.
+Phishing Campaign Uses Fake CAPTCHAs in PDFs to Distribute Malware
+Cybersecurity researchers have uncovered a
+North America, Asia, and Southern Europe
+—to malicious sites that execute
+1,150 organizations and 7,000 individuals
+have been affected, particularly in the
+technology, financial, and manufacturing sectors
+malicious PDFs uploaded to sites like PDFCOFFEE and Internet Archive
+to maximize reach. Once opened, the PDFs
+steal credentials or execute MSHTA commands to install Lumma Stealer
+malware-as-a-service (MaaS) tool
+used for data theft. Additionally, attackers distribute it via
+fake Roblox games and cracked software
+. Stolen data is later shared for free on hacking forums.
+avoid downloading PDFs from untrusted sources, verify CAPTCHA prompts before interacting, restrict PowerShell execution, and implement endpoint protection
+Regular phishing awareness training, monitoring for stolen credentials, and enhancing browser security
+ClickFix Phishing Campaign Deploys Havok Framework via Fake OneDrive Errors
+new ClickFix phishing campaign
+Havok post-exploitation framework
+disguise malware as a OneDrive error fix
+Microsoft SharePoint and Graph API
+to evade detection. The campaign enables adversaries to
+maintain persistence and move laterally across corporate networks
+0x8004de86 OneDrive error message
+, tricking users into executing it manually. If run, the script
+modifies the Windows Registry, installs Python, and injects the Havok framework as a DLL
+, granting attackers persistent access.
+To mitigate risks, organizations should
+block untrusted PowerShell execution, train employees to identify phishing tactics, and monitor Microsoft Graph API traffic
+Restrict unauthorized software installations, disable macros, use behavioral analytics for anomaly detection, and implement advanced email filtering
+To get daily updates on the critical vulnerabilities being exploited by threat actors,
+to SISA Daily Threat Watch – our daily actionable threat advisories.
+For a deeper understanding of how you can prevent these threats from affecting your organization,
+to get in touch with our experts.

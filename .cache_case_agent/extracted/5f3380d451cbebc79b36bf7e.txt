@@ -1,0 +1,2 @@
+Ask a Security Engineer: From DevSecOps to Cloud Security
+Security engineering moves quickly, and teams that treat security as a late-stage task tend to accumulate risk faster than they can pay it down. A modern security engineer’s role blends

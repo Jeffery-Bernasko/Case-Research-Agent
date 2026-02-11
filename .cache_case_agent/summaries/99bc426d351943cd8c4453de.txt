@@ -1,0 +1,6 @@
+In the article from Nasdaq Verafin, five key insights for financial institutions in combating fraud are discussed as they prepare for trends expected in 2026:
+
+1. Business Email Compromise (BEC) and Authorized Push Payment (APP) Fraud will continue to evolve with scammers using AI-enhanced virtual kidnapping schemes, necessitating robust AI solutions alongside consortium approaches for rapid identification of high-risk payee accounts.
+2. As the use of Automated Clearing House (ACH) grows and Nacha rules tighten in 2026 to combat fraudulent activities like BEC exploiting, institutions will need advanced analytics solutions that can identify criminal activity across an entire ACH transaction lifecycle for compliance purposes before funds clear.
+3. Holistic defense against check fraud is essential due to the persistent and evolving nature of this crime type; financial institutions are advised to adopt integrated real-time analysis, machine learning, and consortium analytics solutions in 2026 to accurately detect such activities while ensuring customer funds availability.
+4. The article emphasizes that fraud detection efficiency will increasingly rely on AI technologies as financial institutions face more sophisticated scams with fewer obstacles for perpetrators, highlighting the need for advanced and consortium-based solutions to keep pace in 2026.

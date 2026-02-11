@@ -1,0 +1,29 @@
+Windows Remote Desktop Services 0-Day Vulnerability Exploited in the Wild to Escalate...
+Windows Remote Desktop Services 0-Day Vulnerability
+Microsoft has patched CVE-2026-21533, a zero-day elevation of privilege vulnerability in Windows Remote Desktop Services (RDS) that attackers are exploiting in the wild to gain SYSTEM-level access.
+The flaw stems from improper privilege management and was addressed in the
+February 2026 Patch Tuesday updates released
+CVE-2026-21533 carries a CVSS v3.1 base score of 7.8 (High), with a local attack vector, low complexity, and low privileges required. It requires no user interaction and affects the unchanged scope, impacting confidentiality, integrity, and availability at high levels. Microsoft classifies it as “Important,” noting that exploitation is functional with an official fix available.
+The vulnerability arises from flawed privilege handling in RDS components. CrowdStrike observed an exploit binary that modifies a service configuration registry key, substituting it with an attacker-controlled one.
+This alteration enables privilege escalation, such as adding a new user to the Administrators group, granting full SYSTEM privileges. Attackers need initial low-privileged local access, making it ideal for post-exploitation in RDP environments.
+Adam Meyers, CrowdStrike’s Head of Counter Adversary Operations, warned: “Threat actors possessing the exploit binaries will likely accelerate their attempts to use or sell
+in the near term.” No specific adversary attribution exists yet, but RDS systems are prime lateral movement targets.
+The flaw impacts numerous Windows versions, primarily servers with RDS enabled.
+Additional versions include Windows Server 2012, Windows 10 21H2/1607/1809, and Windows 11 25H2/26H1.
+Microsoft urges immediate deployment of the Monthly Rollup or Security Updates via Windows Update or the Microsoft Update Catalog. For Server Core installs, targeted KBs ensure compatibility. Verify builds post-installation, e.g., 10.0.26100.32370 for Windows Server 2025.
+Disable RDS if unused; restrict to trusted networks.
+Enforce least privilege; monitor registry changes in RDS services.
+Deploy EDR for anomalous privilege escalations.
+Test patches in staging environments due to RDS sensitivity.
+This zero-day highlights ongoing risks in legacy
+Windows deployments amid Patch Tuesday’s 55 flaws
+, including five other exploited issues. Organizations should prioritize RDS hardening to curb post-breach escalation.
+for daily cybersecurity updates.
+CISA Adds Six Microsoft 0-Day Vulnerabilities to KEV Catalog Following Active Exploitation
+Coinbase Cartel Targets High-Value Sectors with Data-Theft-First Extortion Strategy
+Windows Remote Access Connection Manager 0-Day Vulnerability Let Attackers Trigger DoS Attack
+Essential E-Signature Solutions for Cybersecurity in 2026
+Top 10 Best Data Removal Services In 2026
+Best VPN Services of 2026: Fast, Secure & Affordable
+Top 10 Best Data Security Companies in 2026
+Top 15 Best Ethical Hacking Tools – 2026

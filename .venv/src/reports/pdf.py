@@ -108,8 +108,8 @@ def write_case_pdf(report: CaseReport, out_path: str) -> str:
     if report.key_facts:
         story.append(Paragraph("Key Facts", styles["H2"]))
         for idx, kf in enumerate(report.key_facts, start=1):
-            conf = f"{kf.confidence:.2f}"
-            story.append(Paragraph(f"<b>{idx}. {kf.fact}</b> <font size=9 color='#666666'>(confidence {conf})</font>", styles["Body"]))
+            conf_str = f"{kf.confidence:.2f}" if kf.confidence is not None else "N/A"
+            story.append(Paragraph(f"<b>{idx}. {kf.fact}</b> <font size=9 color='#666666'>(confidence {conf_str})</font>", styles["Body"]))
             for ev in (kf.evidence or [])[:3]:
                 # evidence snippet + source
                 story.append(Paragraph(f"Evidence: “{ev.snippet}”", styles["Evidence"]))
@@ -126,8 +126,8 @@ def write_case_pdf(report: CaseReport, out_path: str) -> str:
 
         for idx, ev in enumerate(timeline_sorted, start=1):
             d = ev.date if ev.date else "Unknown date"
-            conf = f"{ev.confidence:.2f}"
-            story.append(Paragraph(f"<b>{idx}. [{d}] {ev.event}</b> <font size=9 color='#666666'>(confidence {conf})</font>", styles["Body"]))
+            conf_str = f"{ev.confidence:.2f}" if ev.confidence is not None else "N/A"
+            story.append(Paragraph(f"<b>{idx}. [{d}] {ev.event}</b> <font size=9 color='#666666'>(confidence {conf_str})</font>", styles["Body"]))
             for evid in (ev.evidence or [])[:2]:
                 story.append(Paragraph(f"Evidence: “{evid.snippet}”", styles["Evidence"]))
                 story.append(Paragraph(f"Source: {evid.source_url}", styles["Evidence"]))

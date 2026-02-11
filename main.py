@@ -51,14 +51,14 @@ def main():
     parser.add_argument(
         "--num-results",
         type=int,
-        default=8,
+        default=3,
         help="Search results per query"
     )
 
     parser.add_argument(
         "--max-sources",
         type=int,
-        default=6,
+        default=3,
         help="Max unique URLs to fetch and analyze"
     )
 

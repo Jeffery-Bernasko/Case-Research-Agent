@@ -9,16 +9,24 @@ from src.case_agent.extract import extract_main_text
 from src.case_agent.analyze import CaseAnalyzer
 from src.utils.cache import key_for, get_text, set_text
 from src.utils.cache import get_text, set_text, key_for
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 
 
 
+# Regular expression for URL
 URL_RE = re.compile(r"https?://[^\s\)\]\}\>\"']+")
+
 
 def extract_urls_from_text(s: str) -> list[str]:
     if not s:
         return []
     return URL_RE.findall(s)
+
+
+def fallback_summary(text: str, max_chars: int = 500) -> str:
+    text = (text or "").strip().replace("\n", " ")
+    return text[:max_chars].strip()
 
 
 
@@ -79,12 +87,13 @@ def summarize_one(llm: OllamaLLM, url: str, text: str, max_chars: int = 3500) ->
 def run_case_research(
     case_input: str,
     model: str = "phi3",
-    num_results: int = 5,
-    max_sources: int = 6,
+    num_results: int = 3,
+    max_sources: int = 3,
     concurrency: int = 8,
     timeout_s: int = 20,
 ):
     t0 = time.perf_counter()
+    print("DEBUG: Running modified pipeline")
 
     searcher = WebSearcher(num_results=num_results)
     analyzer = CaseAnalyzer(model=model)
@@ -93,17 +102,14 @@ def run_case_research(
     queries = build_queries(case_input)
     all_results = []
 
-    for q in queries:
-        res = searcher.search(q)
-        all_results.append(res)
-
-        # ✅ CRITICAL FIX: prevent extend() on a string (which extends chars)
-        # if isinstance(res, str):
-        #     all_results.append(res)
-        # elif isinstance(res, (list, tuple)):
-        #     all_results.extend(res)
-        # else:
-        #     all_results.append(str(res))
+    with ThreadPoolExecutor(max_workers=min(len(queries), 10)) as executor:
+        future_to_query = {executor.submit(searcher.search, q): q for q in queries}
+        for future in as_completed(future_to_query):
+            try:
+                res = future.result()
+                all_results.append(res)
+            except Exception as exc:
+                print(f"Query generated an exception: {exc}")
 
     t1 = time.perf_counter()
     print(f"Search: {t1 - t0:.1f}s")
@@ -151,27 +157,55 @@ def run_case_research(
         texts = [""] * len(urls)
 
     # 5) Summarize-first
-    sum_llm = OllamaLLM(model="phi3", temperature=0.0)
+    sum_llm = OllamaLLM(model="phi3", temperature=0.0,options={"num_predict": 150})
 
-    summaries: list[str] = []
-    for u, t in zip(good_urls, texts):
+    summaries: list[str] = [""] * len(good_urls)
+    def _summarize_job(idx: int, u: str, t: str) -> tuple[int, str]:
         k = key_for("summary|" + u)
         cached = get_text("summaries", k)
 
-    if cached is not None:
-        s = cached
-    else:
-        s = summarize_one(sum_llm, u, t)
-        set_text("summaries", k, s)
+        # ignore empty cache
+        if cached is not None and cached.strip() == "":
+            cached = None
 
-    if s.strip():
-        summaries.append(f"URL: {u}\nSUMMARY:\n{s}\n")
+        if cached is not None:
+            s = cached
+        else:
+            # OPTIMIZATION: Reduce context size to 2500 chars for speed
+            s = summarize_one(sum_llm, u, t, max_chars=2500)
+
+            if not s.strip():
+                s = fallback_summary(t)
+
+            if s.strip():
+                set_text("summaries", k, s)
+
+        return idx, s
+    workers = min(len(good_urls), 5)
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        futures = [
+            ex.submit(_summarize_job, i, u, t)
+            for i, (u, t) in enumerate(zip(good_urls, texts))
+        ]
+
+    for fut in as_completed(futures):
+        i, s = fut.result()
+        summaries[i] = s
+
+
+    summary_blocks: list[str] = []
+
+    for u, s in zip(good_urls, summaries):
+        if s.strip():
+            summary_blocks.append(f"URL: {u}\nSUMMARY:\n{s}\n")
 
     t5 = time.perf_counter()
-    print(f"Summarize: {t5 - t4:.1f}s  (summaries {len(summaries)}/{len(good_urls)})")
+    print(f"Summarize: {t5 - t4:.1f}s  (summaries {len(summary_blocks)}/{len(good_urls)})")
+
+
 
     # 6) Analyze summaries
-    texts_for_analyzer = summaries if summaries else texts
+    texts_for_analyzer = summary_blocks if summary_blocks else texts
     report = analyzer.analyze(case_input=case_input, urls=good_urls, texts=texts_for_analyzer)
 
     t6 = time.perf_counter()
